@@ -82,18 +82,17 @@ cd back_end
 python -m pytest tests -q
 ```
 
-## Đưa bản demo lên Render miễn phí
+## Đưa bản demo lên một Web Service Render miễn phí
 
-Đẩy mã nguồn lên GitHub, sau đó tạo **hai Web Service** trên Render từ cùng repository. Render sẽ tự triển khai lại khi có commit mới trên nhánh đã chọn.
+Repository có `Dockerfile` ở thư mục gốc để chạy Next.js và FastAPI trong cùng một container. Next.js nhận truy cập từ Internet và chuyển `/api/v1/*` đến FastAPI nội bộ. Không cần tạo hai dịch vụ hay tải file ZIP thủ công.
 
-| Dịch vụ | Root Directory | Build Command | Start Command |
-| --- | --- | --- | --- |
-| Backend (Python) | `back_end` | `pip install -r requirements.txt` | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
-| Frontend (Node) | `front_end` | `npm ci && npm run build` | `npx next start --hostname 0.0.0.0 --port $PORT` |
+1. Đăng nhập Render, kết nối GitHub và chọn **New → Web Service**.
+2. Chọn repository `phamquocanha5k02/RikkeiLab-Jobportal`, nhánh `main`.
+3. Đặt tên dịch vụ, ví dụ `rikkeilab-jobportal`. Chọn **Language: Docker**, **Dockerfile Path: `./Dockerfile`**, để trống **Root Directory**, và chọn **Instance Type: Free**. Giữ Docker Command mặc định để chạy lệnh trong Dockerfile.
+4. Trong **Environment**, thêm `JWT_SECRET_KEY` với một chuỗi ngẫu nhiên dài, không dùng giá trị mẫu. Có thể đặt `CORS_ORIGINS=https://rikkeilab-jobportal.onrender.com` theo URL dịch vụ thực tế. Không cần đặt `JOB_PORTAL_API_URL`: Dockerfile đã trỏ đến FastAPI nội bộ.
+5. Bấm **Deploy Web Service**. Khi trạng thái chuyển thành **Live**, mở `https://rikkeilab-jobportal.onrender.com/` và kiểm tra API tại `/api/v1/health` trên cùng tên miền. Nếu triển khai lỗi, xem tab **Logs** của dịch vụ.
 
-Chọn gói **Free** cho cả hai dịch vụ. Tạo backend trước và đặt biến `JWT_SECRET_KEY` bằng chuỗi bí mật dài, ngẫu nhiên. Sau khi có URL backend, tạo frontend với `JOB_PORTAL_API_URL=https://<ten-backend>.onrender.com/api/v1`. Cuối cùng đặt `CORS_ORIGINS=https://<ten-frontend>.onrender.com` cho backend và triển khai lại. Kiểm tra `https://<ten-backend>.onrender.com/api/v1/health`, rồi mở URL frontend.
-
-**Giới hạn dữ liệu demo:** dịch vụ Render miễn phí dùng filesystem tạm. SQLite (`job_platform.db`) và CV trong `back_end/uploads/` có thể mất khi dịch vụ khởi động lại hoặc triển khai lại. Muốn dữ liệu tồn tại lâu dài, cần chuyển `DATABASE_URL` sang cơ sở dữ liệu lưu trữ bền vững và thay nơi lưu CV bằng object storage trước khi sử dụng thật. Không chạy `scripts/seed.py` trên dữ liệu cần giữ.
+**Giới hạn dữ liệu demo:** dịch vụ Render miễn phí dùng filesystem tạm. SQLite (`job_platform.db`) và CV trong `back_end/uploads/` sẽ mất khi dịch vụ ngủ, khởi động lại hoặc triển khai lại. Muốn dữ liệu tồn tại lâu dài, cần chuyển `DATABASE_URL` sang cơ sở dữ liệu lưu trữ bền vững và thay nơi lưu CV bằng object storage trước khi sử dụng thật. Không chạy `scripts/seed.py` trên dữ liệu cần giữ.
 
 Các tài liệu kỹ thuật: [hợp đồng API](./docs/API_CONTRACT.md), [sơ đồ dữ liệu](./docs/ERD.md), [schema SQL](./docs/SCHEMA.sql) và [quy trình nhóm](./docs/TEAM_WORKFLOW.md).
 
