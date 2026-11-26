@@ -1,0 +1,119 @@
+/* React Employer & Admin workspace: editorial enterprise tokens & quiet hierarchy */
+.tv4-preview,
+.tv4-live {
+  background: var(--bg-cream);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.tv4-preview :is(h1, h2, h3, h4, p, a, button, input, select, textarea),
+.tv4-live :is(h1, h2, h3, h4, p, a, button, input, select, textarea) {
+  font-family: inherit;
+}
+
+.tv4-preview :is(h1, h2, h3, h4),
+.tv4-live :is(h1, h2, h3, h4) {
+  color: var(--ink-primary);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.tv4-preview .tv-nav,
+.tv4-live .tv-nav {
+  background: var(--bg-cream);
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: none;
+}
+
+.tv4-preview .tv-nav a,
+.tv4-live .tv-nav a,
+.tv4-live .workspace-nav-links a {
+  color: var(--ink-secondary);
+}
+
+.tv4-preview .tv-nav a:hover,
+.tv4-live .tv-nav a:hover,
+.tv4-live .workspace-nav-links a:hover,
+.tv4-live .tv-live-nav a[aria-current="page"] {
+  color: var(--brand-navy);
+}
+
+.tv4-preview .tv-mast,
+.tv4-live .tv-mast {
+  background: var(--bg-cream);
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tv4-preview .tv-tech-grid,
+.tv4-live .tv-tech-grid,
+.tv4-preview .tv-tech-scan,
+.tv4-live .tv-tech-scan {
+  display: none;
+}
+
+.tv4-preview .tv-row,
+.tv4-preview .tv-review,
+.tv4-preview .tv-form,
+.tv4-preview .tv-board,
+.tv4-live .tv-row,
+.tv4-live .tv-review,
+.tv4-live .tv-form,
+.tv4-live .tv-board {
+  background: var(--surface-card);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  box-shadow: var(--shadow-editorial);
+}
+
+.tv4-preview .tv-row:hover,
+.tv4-live .tv-row:hover {
+  border-color: var(--brand-navy);
+  background: var(--bg-subtle);
+}
+
+.tv4-preview .tv-button,
+.tv4-preview .tv-primary,
+.tv4-live .tv-button,
+.tv4-live .tv-primary {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.tv4-preview .tv-primary,
+.tv4-live .tv-primary {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-cream);
+}
+
+.tv4-preview .tv-primary:hover,
+.tv4-live .tv-primary:hover {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+}
+
+.tv4-preview input,
+.tv4-preview select,
+.tv4-preview textarea,
+.tv4-live input,
+.tv4-live select,
+.tv4-live textarea {
+  background: var(--surface-card);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 10px;
+  color: var(--ink-primary);
+}
+
+.tv4-preview .tv-badge,
+.tv4-live .tv-badge {
+  border-radius: 10px;
+}
+
+.tv4-preview .tv-wrap,
+.tv4-live .tv-wrap {
+  max-width: 1200px;
+}

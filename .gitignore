@@ -4,6 +4,8 @@
 **/*.pyc
 **/node_modules/
 **/dist/
+**/.next/
+back_end/uploads/
 *.db
 .DS_Store
 .job_connect_venv

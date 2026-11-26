@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Badge, ButtonLink, Choice, Heading, Notice } from '../tv4-preview/ui'
+import { getStatus } from '../../status.js'
 
-const statuses = [['submitted', 'Submitted'], ['shortlisted', 'Shortlisted'], ['accepted', 'Interview'], ['rejected', 'Rejected']]
+const statuses = [['submitted', 'Đã nộp'], ['shortlisted', 'Phỏng vấn'], ['accepted', 'Đã duyệt'], ['rejected', 'Từ chối']]
 
 export default function PreviewApplicants({ job, applicants, update }) {
   const [notice, setNotice] = useState('')
@@ -11,7 +12,7 @@ export default function PreviewApplicants({ job, applicants, update }) {
     {!applicants.length && <p className="tv-empty">This job has not received any applications yet.</p>}
     <ul className="tv-list">{applicants.map(app => <li className="tv-row" key={app.id}>
       <div><h3>{app.name}</h3><p>{app.email}</p><p className="tv-message">{app.message}</p></div>
-      <Badge tone={app.status}>{statuses.find(([key]) => key === app.status)?.[1]}</Badge>
+      <Badge tone={getStatus(app.status).key}>{getStatus(app.status).label}</Badge>
       <div className="tv-actions">
         <ButtonLink to={'/cv/' + app.id}>View Sample Resume</ButtonLink>
         <Choice label="Application Status" options={statuses} value={app.status} onChange={status => {

@@ -93,25 +93,25 @@ def update_application_status(
     db: Session, job_id: int, application_id: int, payload: ApplicationStatusUpdate, user_id: int
 ) -> Application:
     """Xử lý đơn (chuyển trạng thái) cho tin mà nhà tuyển dụng sở hữu."""
-    profile = get_employer_profile(db, user_id)
-    job = get_owned_job(db, job_id, profile.id)
-    application = db.get(Application, application_id)
-    if application is None or application.job_id != job.id:
-        raise HTTPException(status_code=404, detail="Đơn ứng tuyển không tồn tại")
+    application = _get_employer_application(db, job_id, application_id, user_id)
     application.status = payload.status
     db.commit()
     db.refresh(application)
     return application
 
 
-def get_application_cv_path(db: Session, job_id: int, application_id: int, user_id: int) -> Path:
-    """Đường dẫn file CV của đơn ứng tuyển (chỉ employer sở hữu tin xem được)."""
+def _get_employer_application(db: Session, job_id: int, application_id: int, user_id: int) -> Application:
     profile = get_employer_profile(db, user_id)
     job = get_owned_job(db, job_id, profile.id)
     application = db.get(Application, application_id)
     if application is None or application.job_id != job.id:
         raise HTTPException(status_code=404, detail="Đơn ứng tuyển không tồn tại")
+    return application
 
+
+def get_application_cv_path(db: Session, job_id: int, application_id: int, user_id: int) -> Path:
+    """Đường dẫn file CV của đơn ứng tuyển (chỉ employer sở hữu tin xem được)."""
+    application = _get_employer_application(db, job_id, application_id, user_id)
     candidate = application.candidate
     path = resolve_cv_path(application.cv_url, candidate.user_id) if candidate else None
     if path is None:

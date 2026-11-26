@@ -1,0 +1,23 @@
+import { JobRow } from './job-row.js';
+
+export const demoJobs = [
+  { id: 1, title: 'Giám đốc an ninh', company: 'Bauch, Schuppe and Schulist Co', category: 'Khách sạn & Du lịch', type: 'Toàn thời gian', salary: '40–42 triệu', location: 'Hà Nội', time: '10 phút trước', salaryMin: 40000, experienceYears: 3, workMode: 'onsite' },
+  { id: 2, title: 'Điều phối viên sáng tạo', company: 'Wisozk - Becker Co', category: 'Truyền thông', type: 'Bán thời gian', salary: '28–32 triệu', location: 'TP.HCM', time: '12 phút trước', salaryMin: 28000, experienceYears: 1, workMode: 'hybrid' },
+  { id: 3, title: 'Chuyên viên hoạch định tích hợp', company: 'Mraz, Quigley and Feest Inc.', category: 'Xây dựng', type: 'Toàn thời gian', salary: '48–50 triệu', location: 'Đà Nẵng', time: '15 phút trước', salaryMin: 48000, experienceYears: 2, workMode: 'onsite' },
+  { id: 4, title: 'Giám đốc hệ thống nội bộ', company: 'VonRueden - Weber Co', category: 'Thương mại', type: 'Toàn thời gian', salary: '42–48 triệu', location: 'Remote', time: '24 phút trước', salaryMin: 42000, experienceYears: 4, workMode: 'remote' },
+  { id: 5, title: 'Chuyên viên chiến lược doanh nghiệp', company: 'Cormier, Turner and Flatley Inc.', category: 'Thương mại', type: 'Toàn thời gian', salary: '38–40 triệu', location: 'TP.HCM', time: '26 phút trước', salaryMin: 38000, experienceYears: 2, workMode: 'hybrid' },
+  { id: 6, title: 'Chuyên viên tư vấn khách hàng', company: 'Miller Group', category: 'Dịch vụ tài chính', type: 'Toàn thời gian', salary: '45–48 triệu', location: 'Hà Nội', time: '30 phút trước', salaryMin: 45000, experienceYears: 1, workMode: 'onsite' },
+];
+
+export function jobCard(job, root = '.') {
+  return JobRow(job, root);
+}
+
+export const demoJobDetails = {
+  1: { experience: '3–5 năm', description: 'Phụ trách xây dựng và triển khai các quy trình an ninh, đánh giá rủi ro và phối hợp với các phòng ban để duy trì môi trường làm việc an toàn.', responsibilities: ['Đề xuất quy trình bảo đảm an ninh và giám sát thực hiện.', 'Phối hợp xử lý sự cố và báo cáo định kỳ.', 'Hướng dẫn nhân sự tuân thủ quy định an toàn.'], skills: ['Tư duy phân tích và xử lý tình huống.', 'Kỹ năng phối hợp và tổ chức công việc.'] },
+  2: { experience: '1–2 năm', description: 'Hỗ trợ điều phối dự án truyền thông, cộng tác với đội ngũ thiết kế và nội dung nhằm bảo đảm kế hoạch sáng tạo được triển khai đúng tiến độ.', responsibilities: ['Theo dõi lịch công việc và hỗ trợ các nhóm dự án.', 'Tổng hợp phản hồi từ khách hàng và nội bộ.', 'Chuẩn bị tài liệu và báo cáo tiến độ.'], skills: ['Giao tiếp rõ ràng và làm việc nhóm.', 'Sắp xếp công việc và quản lý thời gian.'] },
+  3: { experience: '2–4 năm', description: 'Phối hợp giữa các bộ phận trong việc lập kế hoạch và điều phối nguồn lực cho các dự án, góp phần bảo đảm mục tiêu và tiến độ chung.', responsibilities: ['Theo dõi kế hoạch, thời hạn và các phụ thuộc của dự án.', 'Hỗ trợ tổng hợp dữ liệu và báo cáo.', 'Đề xuất cải tiến hiệu quả phối hợp.'], skills: ['Khả năng lập kế hoạch và phân tích.', 'Sử dụng tốt các công cụ văn phòng.'] },
+  4: { experience: '4–6 năm', description: 'Tham gia quản lý hoạt động hệ thống nội bộ, phối hợp với các bên liên quan để cải thiện quy trình vận hành và chất lượng dịch vụ.', responsibilities: ['Theo dõi vận hành và xử lý yêu cầu nội bộ.', 'Lập báo cáo hiệu suất và phân tích vấn đề.', 'Hỗ trợ chuẩn hóa quy trình hệ thống.'], skills: ['Giải quyết vấn đề có hệ thống.', 'Giao tiếp và phối hợp liên phòng ban.'] },
+  5: { experience: '2–4 năm', description: 'Phân tích hoạt động doanh nghiệp, phối hợp với các phòng ban để xây dựng đề xuất chiến lược và đánh giá các cơ hội tăng trưởng.', responsibilities: ['Thu thập dữ liệu và tổng hợp báo cáo.', 'Hỗ trợ nghiên cứu thị trường và đối thủ.', 'Theo dõi các chỉ tiêu và đề xuất cải tiến.'], skills: ['Phân tích dữ liệu và tư duy chiến lược.', 'Trình bày và viết báo cáo.'] },
+  6: { experience: '1–3 năm', description: 'Tư vấn, hỗ trợ khách hàng trong quá trình sử dụng dịch vụ và phối hợp với các bộ phận để giải quyết yêu cầu một cách hiệu quả.', responsibilities: ['Tiếp nhận và tư vấn các yêu cầu của khách hàng.', 'Theo dõi phản hồi và hỗ trợ xử lý vấn đề.', 'Ghi nhận thông tin để nâng cao chất lượng dịch vụ.'], skills: ['Giao tiếp và lắng nghe chủ động.', 'Tinh thần trách nhiệm và khả năng phối hợp.'] },
+};

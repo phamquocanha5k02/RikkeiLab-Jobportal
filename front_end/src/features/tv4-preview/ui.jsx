@@ -1,11 +1,17 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getStatus, statusMap } from '../../status.js'
 
 export const base = '/__preview/tv4'
 export const workLabels = { onsite: 'On-site', remote: 'Remote', hybrid: 'Hybrid' }
 export const jobLabels = { active: 'Active', pending: 'Pending Review', rejected: 'Rejected', closed: 'Closed' }
 export const ButtonLink = ({ to, children, primary }) => <Link className={'tv-button ' + (primary ? 'tv-primary' : '')} to={base + to}>{children}</Link>
-export const Badge = ({ tone, children }) => <span className={'tv-badge tv-' + tone}>{children}</span>
+export const Badge = ({ tone, children }) => {
+  const mapped = statusMap[String(tone ?? '').toLowerCase()]
+  if (!mapped) return <span className={'tv-badge tv-' + tone}>{children}</span>
+  const status = getStatus(tone)
+  return <span className="status-badge" data-status={status.key} aria-label={'Trạng thái: ' + status.label}>{status.label}</span>
+}
 export const Notice = ({ error, children, className = '' }) => children && <p className={'tv-notice ' + (error ? 'tv-error ' : '') + className} role={error ? 'alert' : 'status'}>{children}</p>
 
 export function Heading({ title, action }) {
@@ -63,7 +69,7 @@ export function Confirm({ title, description, label, onCancel, onConfirm, fallba
       }
     }}>
     <h2 id={id}>{title}</h2><p id={id + '-description'}>{description}</p>
-    <div className="tv-actions"><button onClick={onCancel}>Cancel</button><button className="tv-danger" onClick={onConfirm}>{label}</button></div>
+    <div className="tv-actions"><button onClick={onCancel}>Hủy</button><button className="tv-danger" onClick={onConfirm}>{label}</button></div>
   </dialog>
 }
 

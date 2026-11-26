@@ -63,7 +63,7 @@ def seed() -> None:
 
     # 5. Candidate + hồ sơ
     candidates = []
-    for i in range(1, 3):
+    for i in range(1, 11):
         user = User(email=f"candidate{i}@example.com", password_hash=hash_password("Candidate@123"), role="candidate", is_active=True)
         db.add(user)
         db.flush()
@@ -78,9 +78,15 @@ def seed() -> None:
         status = "published" if (approval_status == "approved" and job_status == "open") else \
                  "closed" if job_status == "closed" else \
                  "rejected" if approval_status == "rejected" else "pending"
+        description = (
+            f"{title} tại {location}. Bạn sẽ phụ trách các công việc chuyên môn của vị trí, "
+            f"lập kế hoạch và phối hợp với đội ngũ trong lĩnh vực {cat}. "
+            "Ứng viên cần chủ động, giao tiếp tốt và hoàn thành công việc đúng thời hạn. "
+            "Công ty cung cấp môi trường làm việc chuyên nghiệp, cơ hội học hỏi và thu nhập cạnh tranh."
+        )
         return Job(
             employer_id=emp.id, category_id=categories[cat].id, title=title,
-            description=f"Mô tả công việc: {title}.", location=location,
+            description=description, location=location,
             salary_min=10000000, salary_max=25000000,
             status=status, approval_status=approval_status, job_status=job_status,
         )
@@ -91,6 +97,26 @@ def seed() -> None:
         make_job(employers[1], "Kế toán viên", "Kế toán / Tài chính", "Đà Nẵng", "approved", "open"),
         make_job(employers[1], "Nhân viên kinh doanh", "Kinh doanh / Bán hàng", "Hà Nội", "approved", "closed"),
     ]
+    extra_job_specs = [
+        ("Frontend Developer React", "Công nghệ thông tin", "Hồ Chí Minh", "approved", "open"),
+        ("QA Engineer", "Công nghệ thông tin", "Hà Nội", "approved", "open"),
+        ("Data Analyst", "Công nghệ thông tin", "Hồ Chí Minh", "pending", "open"),
+        ("UI/UX Designer", "Công nghệ thông tin", "Đà Nẵng", "approved", "open"),
+        ("Chuyên viên tuyển dụng", "Kinh doanh / Bán hàng", "Hà Nội", "approved", "open"),
+        ("Trưởng nhóm bán hàng", "Kinh doanh / Bán hàng", "Hồ Chí Minh", "approved", "open"),
+        ("Nhân viên chăm sóc khách hàng", "Kinh doanh / Bán hàng", "Cần Thơ", "pending", "open"),
+        ("Content Creator", "Marketing / Truyền thông", "Hà Nội", "approved", "open"),
+        ("Digital Marketing Executive", "Marketing / Truyền thông", "Hồ Chí Minh", "approved", "open"),
+        ("Social Media Specialist", "Marketing / Truyền thông", "Đà Nẵng", "approved", "closed"),
+        ("Kế toán tổng hợp", "Kế toán / Tài chính", "Hà Nội", "approved", "open"),
+        ("Chuyên viên tài chính", "Kế toán / Tài chính", "Hồ Chí Minh", "pending", "open"),
+        ("Nhân viên kiểm toán", "Kế toán / Tài chính", "Đà Nẵng", "approved", "open"),
+        ("Business Analyst", "Công nghệ thông tin", "Hà Nội", "approved", "open"),
+        ("DevOps Engineer", "Công nghệ thông tin", "Hồ Chí Minh", "approved", "open"),
+        ("Project Coordinator", "Kinh doanh / Bán hàng", "Hà Nội", "approved", "closed"),
+    ]
+    for index, (title, category, location, approval, status) in enumerate(extra_job_specs):
+        jobs.append(make_job(employers[index % len(employers)], title, category, location, approval, status))
     db.add_all(jobs)
     db.flush()
 
@@ -104,8 +130,7 @@ def seed() -> None:
     print("Admin     : admin@example.com     / Admin@123")
     print("Employer  : employer1@example.com / Employer@123")
     print("Employer  : employer2@example.com / Employer@123")
-    print("Candidate : candidate1@example.com / Candidate@123")
-    print("Candidate : candidate2@example.com / Candidate@123")
+    print("Candidate : candidate1@example.com ... candidate10@example.com / Candidate@123")
 
 
 if __name__ == "__main__":

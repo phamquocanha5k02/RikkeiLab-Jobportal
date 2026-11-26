@@ -1,0 +1,96 @@
+:root {
+  /* Core Editorial Tokens */
+  --bg-cream: #FAF8F4;
+  --surface-card: #FFFFFF;
+  --bg-subtle: #F2EFE8;
+  --ink-primary: #0F1B2D;
+  --ink-secondary: #4A5568;
+  --ink-muted: #8A94A6;
+  --brand-navy: #1E3A8A;
+  --brand-bronze: #B8893B;
+  --hairline: rgba(15, 27, 45, 0.10);
+  --hairline-strong: rgba(15, 27, 45, 0.22);
+  --shadow-editorial: 0 1px 2px rgba(15, 27, 45, 0.06);
+  --shadow-hover: 0 4px 12px rgba(15, 27, 45, 0.08);
+
+  /* Typography */
+  --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Fraunces", Georgia, serif;
+
+  /* Semantic Aliases */
+  --bg-dark: var(--ink-primary);
+  --panel-dark: #16253C;
+  --border-dark: rgba(250, 248, 244, 0.16);
+  --accent: var(--brand-navy);
+  --accent-2: var(--brand-bronze);
+  --bg-light: var(--bg-cream);
+  --accent-light: var(--brand-navy);
+  --surface-light: var(--surface-card);
+  --ink-light: var(--ink-primary);
+  --muted-light: var(--ink-secondary);
+  --faint-light: var(--ink-muted);
+  --ink-dark: var(--bg-cream);
+  --muted-dark: rgba(250, 248, 244, 0.80);
+  --line-light: var(--hairline);
+  --line-strong: var(--hairline-strong);
+  --panel-highlight: var(--bg-subtle);
+  --surface-tint: var(--bg-subtle);
+  --accent-hover: color-mix(in srgb, var(--brand-navy) 84%, var(--ink-primary));
+  --accent-bright: #D9BF8D;
+
+  /* Status "Đá quý" Tokens (kept separate from brand accents) */
+  --status-submitted-dot: #8A9A96;
+  --status-submitted-bg: rgba(138, 154, 150, 0.14);
+  --status-submitted-text: #4A5A56;
+  --status-reviewing-dot: #D4A24C;
+  --status-reviewing-bg: rgba(212, 162, 76, 0.16);
+  --status-reviewing-text: #7A5410;
+  --status-interview-dot: #4A90A4;
+  --status-interview-bg: rgba(74, 144, 164, 0.14);
+  --status-interview-text: #1F5F73;
+  --status-approved-dot: #5BA66B;
+  --status-approved-bg: rgba(91, 166, 107, 0.16);
+  --status-approved-text: #2D6B3B;
+  --status-rejected-dot: #C8665A;
+  --status-rejected-bg: rgba(200, 102, 90, 0.14);
+  --status-rejected-text: #8E3328;
+
+  --status-submitted: var(--status-submitted-dot);
+  --status-reviewing: var(--status-reviewing-dot);
+  --status-interview: var(--status-interview-dot);
+  --status-approved: var(--status-approved-dot);
+  --status-rejected: var(--status-rejected-dot);
+
+  --danger-ink: #9B2C2C;
+  --danger-surface: color-mix(in srgb, var(--status-rejected-dot) 12%, var(--surface-card));
+  --warning-ink: #7A5410;
+  --warning-surface: color-mix(in srgb, var(--status-reviewing-dot) 18%, var(--surface-card));
+  --success-ink: #2D6B3B;
+  --success-surface: color-mix(in srgb, var(--status-approved-dot) 14%, var(--surface-card));
+  --chart-area: color-mix(in srgb, var(--brand-navy) 14%, transparent);
+}
+
+.status-badge {
+  --status-dot: var(--status-submitted-dot);
+  --status-bg: var(--status-submitted-bg);
+  --status-text: var(--status-submitted-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--status-dot) 28%, transparent);
+  border-radius: 10px;
+  background: var(--status-bg);
+  color: var(--status-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.status-badge::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--status-dot); }
+.status-badge[data-status="reviewing"] { --status-dot: var(--status-reviewing-dot); --status-bg: var(--status-reviewing-bg); --status-text: var(--status-reviewing-text); }
+.status-badge[data-status="interview"] { --status-dot: var(--status-interview-dot); --status-bg: var(--status-interview-bg); --status-text: var(--status-interview-text); }
+.status-badge[data-status="approved"] { --status-dot: var(--status-approved-dot); --status-bg: var(--status-approved-bg); --status-text: var(--status-approved-text); }
+.status-badge[data-status="rejected"] { --status-dot: var(--status-rejected-dot); --status-bg: var(--status-rejected-bg); --status-text: var(--status-rejected-text); }
+.status-badge[data-status="accepted"] { --status-dot: var(--status-approved-dot); --status-bg: var(--status-approved-bg); --status-text: var(--status-approved-text); }

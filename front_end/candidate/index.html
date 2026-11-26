@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Job Portal — Nền tảng kết nối việc làm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link href="css/reset.css" rel="stylesheet" />
+  <link href="css/variables.css" rel="stylesheet" />
+  <link href="css/global.css" rel="stylesheet" />
+  <link href="css/layout.css" rel="stylesheet" />
+  <link href="css/components.css" rel="stylesheet" />
+  <link href="css/editorial.css" rel="stylesheet" />
+</head>
+<body data-page="home" data-root=".">
+  <div id="site-header"></div>
+  <main>
+    <section class="ed-hero">
+      <svg class="ed-hero-architecture" viewBox="0 0 680 500" fill="none" aria-hidden="true" focusable="false">
+        <g class="ed-hero-architecture__grid">
+          <path d="M32 72H648M32 160H648M32 248H648M32 336H648M32 424H648M88 28V468M208 28V468M328 28V468M448 28V468M568 28V468" />
+        </g>
+        <g class="ed-hero-architecture__path">
+          <path d="M56 378H164V314H276V250H394V188H504V116H624" />
+          <path d="M56 400H182M296 272H370M522 138H624" />
+        </g>
+        <g class="ed-hero-architecture__markers">
+          <circle cx="164" cy="314" r="5" /><circle cx="276" cy="250" r="5" />
+          <circle cx="394" cy="188" r="5" /><circle cx="504" cy="116" r="5" />
+        </g>
+      </svg>
+      <div class="container">
+        <div class="ed-hero-grid">
+          <div class="ed-hero-left ed-hero-stagger">
+            <span class="ed-eyebrow">Cổng tuyển dụng</span>
+            <h1 class="ed-hero-title">Tìm công việc phù hợp với <em class="editorial-serif editorial-serif--navy">sự nghiệp</em> của bạn</h1>
+            <p class="ed-hero-subtitle">Kết nối ứng viên với cơ hội nghề nghiệp minh bạch từ các doanh nghiệp uy tín trên toàn quốc.</p>
+            <div id="hero-search-host"></div>
+          </div>
+          <div class="ed-hero-right" id="featured-jobs-host"></div>
+        </div>
+        <div id="metrics-bar-host"></div>
+      </div>
+    </section>
+
+    <div id="logo-strip-host"></div>
+
+    <section class="section">
+      <div class="container">
+        <div data-section-header data-num="01" data-title="Việc làm mới nhất" data-desc="Cơ hội nghề nghiệp được cập nhật liên tục từ nhà tuyển dụng." data-link-label="Xem tất cả" data-link-href="pages/jobs.html"></div>
+        <div class="ed-job-list" id="recent-jobs"></div>
+      </div>
+    </section>
+
+    <section class="section section--pale" id="categories">
+      <div class="container">
+        <div data-section-header data-num="02" data-title="Khám phá theo ngành nghề" data-desc="Lựa chọn lĩnh vực chuyên môn phù hợp với định hướng của bạn." data-link-label="Tìm theo ngành" data-link-href="pages/jobs.html"></div>
+        <div class="category-grid">
+          <a class="category-card" href="pages/jobs.html?keyword=N%C3%B4ng+nghi%E1%BB%87p"><span class="category-card__icon" aria-hidden="true">♧</span><div><h3>Nông nghiệp</h3><span class="tag">1.254 việc làm</span></div></a>
+          <a class="category-card" href="pages/jobs.html?keyword=S%E1%BA%A3n+xu%E1%BA%A5t"><span class="category-card__icon" aria-hidden="true">◇</span><div><h3>Sản xuất công nghiệp</h3><span class="tag">816 việc làm</span></div></a>
+          <a class="category-card" href="pages/jobs.html?keyword=Th%C6%B0%C6%A1ng+m%E1%BA%A1i"><span class="category-card__icon" aria-hidden="true">▢</span><div><h3>Thương mại</h3><span class="tag">514 việc làm</span></div></a>
+          <a class="category-card" href="pages/jobs.html?keyword=X%C3%A2y+d%E1%BB%B1ng"><span class="category-card__icon" aria-hidden="true">⌂</span><div><h3>Xây dựng</h3><span class="tag">1.204 việc làm</span></div></a>
+          <a class="category-card" href="pages/jobs.html?keyword=Du+l%E1%BB%8Bch"><span class="category-card__icon" aria-hidden="true">◉</span><div><h3>Khách sạn &amp; Du lịch</h3><span class="tag">1.021 việc làm</span></div></a>
+          <a class="category-card" href="pages/jobs.html?keyword=Gi%C3%A1o+d%E1%BB%A5c"><span class="category-card__icon" aria-hidden="true">▤</span><div><h3>Giáo dục</h3><span class="tag">1.496 việc làm</span></div></a>
+          <a class="category-card" href="pages/jobs.html?keyword=T%C3%A0i+ch%C3%ADnh"><span class="category-card__icon" aria-hidden="true">▦</span><div><h3>Dịch vụ tài chính</h3><span class="tag">1.392 việc làm</span></div></a>
+          <a class="category-card" href="pages/jobs.html?keyword=V%E1%BA%ADn+t%E1%BA%A3i"><span class="category-card__icon" aria-hidden="true">⚑</span><div><h3>Vận tải &amp; Logistics</h3><span class="tag">1.245 việc làm</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div data-section-header data-num="03" data-title="Chuẩn mực tuyển dụng" data-desc="Quy trình minh bạch, dữ liệu rõ ràng cho cả ứng viên và doanh nghiệp."></div>
+        <div class="feature-row">
+          <div class="ed-editorial-panel">
+            <p class="ed-editorial-panel__quote">“Một sự nghiệp bền vững bắt đầu từ sự minh bạch giữa năng lực ứng viên và kỳ vọng của doanh nghiệp.”</p>
+            <p class="ed-editorial-panel__meta">Job Portal — Tiêu chuẩn kết nối nhân sự doanh nghiệp</p>
+          </div>
+          <div>
+            <h3 class="ed-section-title" style="font-size:clamp(24px,2.8vw,32px)">Sự nghiệp tốt bắt đầu từ một môi trường phù hợp</h3>
+            <p class="ed-section-desc" style="margin-top:14px">Tìm kiếm vị trí theo năng lực, theo dõi tiến độ ứng tuyển trực tiếp và kết nối với những đội ngũ phát triển bền vững.</p>
+            <div class="ed-cta-actions" style="margin-top:24px">
+              <a class="btn" href="pages/jobs.html">Tìm việc làm <span aria-hidden="true">→</span></a>
+              <a class="btn btn--outline" href="pages/about.html">Tìm hiểu thêm</a>
+            </div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div><div class="stat-number">12k+</div><h3>Đối tác tuyển dụng</h3><p>Mạng lưới doanh nghiệp đa lĩnh vực tại các thành phố lớn.</p></div>
+          <div><div class="stat-number">20k+</div><h3>Hồ sơ hoạt động</h3><p>Ứng viên chủ động cập nhật năng lực và kinh nghiệm thực tế.</p></div>
+          <div><div class="stat-number">18k+</div><h3>Vị trí đã kết nối</h3><p>Quy trình ứng tuyển trực tiếp, giảm thiểu bước trung gian.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--pale">
+      <div class="container">
+        <div data-section-header data-num="04" data-title="Đánh giá từ người dùng" data-desc="Trải nghiệm thực tế từ ứng viên và nhà tuyển dụng trên nền tảng."></div>
+        <div class="testimonials">
+          <div class="simple-card"><div class="stars" aria-label="5 trên 5 sao">★★★★★</div><h3>Thông tin rõ ràng</h3><p>Mức lương và mô tả công việc được trình bày mạch lạc, giúp tôi tiết kiệm thời gian sàng lọc.</p><b style="display:block;margin-top:14px;font-size:13px">— Minh Anh, Product Analyst</b></div>
+          <div class="simple-card"><div class="stars" aria-label="5 trên 5 sao">★★★★★</div><h3>Theo dõi hồ sơ tiện lợi</h3><p>Biết được trạng thái đơn ứng tuyển đang ở bước nào giúp ứng viên chủ động hơn rất nhiều.</p><b style="display:block;margin-top:14px;font-size:13px">— Quốc Bảo, Kỹ sư phần mềm</b></div>
+          <div class="simple-card"><div class="stars" aria-label="5 trên 5 sao">★★★★★</div><h3>Quản lý ứng viên gọn gàng</h3><p>Giao diện dành cho nhà tuyển dụng trực quan, dễ duyệt hồ sơ và cập nhật trạng thái nhanh.</p><b style="display:block;margin-top:14px;font-size:13px">— Thu Hà, HR Manager</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div data-section-header data-num="05" data-title="Tin tức &amp; Cẩm nang" data-desc="Góc nhìn nghề nghiệp và kinh nghiệm phỏng vấn thực tế." data-link-label="Xem thêm" data-link-href="pages/about.html"></div>
+        <div class="article-grid">
+          <article class="article-card">
+            <span class="tag">Tin tức</span>
+            <time style="display:block;margin-top:12px;font-size:12px;color:var(--ink-muted)">30 Tháng 3, 2026</time>
+            <h3 style="margin:8px 0 12px;font-size:18px">Nâng cao tinh thần làm việc: Bí quyết gắn kết nhân sự doanh nghiệp</h3>
+            <a class="ed-section-link" href="pages/about.html">Đọc thêm <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="article-card">
+            <span class="tag">Cẩm nang</span>
+            <time style="display:block;margin-top:12px;font-size:12px;color:var(--ink-muted)">30 Tháng 3, 2026</time>
+            <h3 style="margin:8px 0 12px;font-size:18px">Cách tránh 6 sai lầm phổ biến khi chuẩn bị CV và phỏng vấn</h3>
+            <a class="ed-section-link" href="pages/about.html">Đọc thêm <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portal-cta" data-cta-banner aria-labelledby="portal-cta-title"></section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>

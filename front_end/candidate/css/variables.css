@@ -1,0 +1,18 @@
+@import "./palette.css";
+
+:root {
+  --ink: var(--ink-primary);
+  --muted: var(--ink-secondary);
+  --teal: var(--brand-navy);
+  --teal-dark: var(--accent-hover);
+  --pale: var(--bg-subtle);
+  --line: var(--hairline);
+  --white: var(--surface-card);
+  --black: var(--ink-primary);
+  --radius-btn: 10px;
+  --radius-card: 12px;
+  --radius: 12px;
+  --container: 1200px;
+  --shadow: var(--shadow-editorial);
+  font-family: var(--font-sans);
+}

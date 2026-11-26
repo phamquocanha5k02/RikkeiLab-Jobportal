@@ -1,0 +1,162 @@
+.tv4-live .tv-employer-jobs {
+  --jobs-surface: var(--surface-light);
+  --jobs-paper: var(--bg-light);
+  --jobs-accent: var(--accent-2);
+  min-height: calc(100vh - 60px);
+  padding-bottom: 40px;
+  background: var(--jobs-paper);
+}
+
+.tv4-live .tv-employer-jobs .tv-mast {
+  background: var(--bg-dark);
+}
+
+.tv4-live .tv-employer-jobs .tv-mast::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--bg-dark) 8%, color-mix(in srgb, var(--bg-dark) 85.1%, transparent) 40%, color-mix(in srgb, var(--bg-dark) 41.2%, transparent) 78%, color-mix(in srgb, var(--bg-dark) 20%, transparent)),
+    linear-gradient(0deg, color-mix(in srgb, var(--bg-dark) 74.9%, transparent), transparent 50%),
+    url("/cinema/workplace.webp") 68% 50% / cover no-repeat;
+}
+
+.tv4-live .tv-employer-jobs .tv-tech-scan { opacity: .34; }
+.tv4-live .tv-employer-jobs .tv-tech-grid { opacity: .13; }
+
+.tv4-live .tv-employer-jobs :is(.tv-title, .tv-content) {
+  max-width: 1216px;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.tv4-live .tv-employer-jobs .tv-title {
+  min-height: clamp(225px, 29vw, 370px);
+  padding-block: clamp(38px, 6vw, 76px);
+  justify-items: start;
+  align-content: end;
+  gap: 22px;
+  text-align: start;
+}
+
+.tv4-live .tv-employer-jobs .tv-title h1 {
+  color: var(--surface-light);
+  font-size: clamp(54px, 8vw, 110px);
+  font-weight: 800;
+  letter-spacing: -.065em;
+  line-height: .98;
+}
+
+.tv4-live .tv-employer-jobs .tv-title .tv-primary {
+  padding-inline: 19px;
+  border-color: var(--jobs-accent);
+  background: var(--jobs-accent);
+  color: var(--ink-light);
+}
+
+.tv4-live .tv-employer-jobs .tv-title .tv-primary:hover { background: var(--accent-bright); }
+.tv4-live .tv-employer-jobs .tv-content { padding-top: clamp(24px, 4vw, 48px); }
+
+.tv4-live .tv-employer-jobs :is(.tv-row, .tv-empty, .tv-list-placeholder span) {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--jobs-surface);
+}
+
+.tv4-live .tv-employer-jobs .tv-row {
+  padding-block: clamp(18px, 2.5vw, 25px);
+  border-inline-start-width: 3px;
+}
+.tv4-live .tv-employer-jobs .tv-row[data-availability="open"] { border-inline-start-color: var(--accent-light); }
+.tv4-live .tv-employer-jobs .tv-row h3 { font-size: clamp(17px, 2vw, 22px); letter-spacing: -.025em; }
+.tv4-live .tv-employer-jobs .tv-empty { padding: 24px; }
+
+[data-workspace-theme="dark"] .tv4-live .tv-employer-jobs {
+  --jobs-surface: var(--panel-dark);
+  --jobs-paper: var(--bg-dark);
+}
+
+@media (max-width: 620px) {
+  .tv4-live .tv-employer-jobs .tv-mast::before { background-position: center, center, 76% 50%; }
+  .tv4-live .tv-employer-jobs .tv-row { gap: 14px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tv4-live .tv-employer-jobs .tv-mast::before {
+    animation: employer-scene-in 640ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    .tv4-live .tv-employer-jobs .tv-mast { view-timeline: --employer-banner block; }
+    .tv4-live .tv-employer-jobs .tv-mast::before {
+      inset-block-start: -36px;
+      animation: employer-scene-in 640ms cubic-bezier(.22, 1, .36, 1) both, portal-parallax linear both;
+      animation-timeline: auto, --employer-banner;
+      animation-range: normal, exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes employer-scene-in {
+  from { opacity: .45; scale: 1.04; }
+  to { opacity: 1; scale: 1; }
+}
+
+/* Editorial employer listing replaces the former photographic mast. */
+.tv4-live .tv-employer-jobs { --jobs-paper: var(--bg-cream); --jobs-surface: var(--surface-card); }
+.tv4-live .tv-employer-jobs .tv-mast { background: var(--bg-cream); border-bottom: 1px solid var(--hairline); }
+.tv4-live .tv-employer-jobs .tv-mast::before { display: none; animation: none; }
+.tv4-live .tv-employer-jobs .tv-title { min-height: 152px; padding-block: 36px; align-content: center; gap: 20px; }
+.tv4-live .tv-employer-jobs .tv-title h1 {
+  color: var(--ink-primary);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.12;
+}
+.tv4-live .tv-employer-jobs .tv-title .tv-primary {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-cream);
+}
+.tv4-live .tv-employer-jobs .tv-title .tv-primary:hover { background: var(--brand-navy); border-color: var(--brand-navy); }
+.tv4-live .tv-employer-jobs .tv-row {
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-editorial);
+  padding-block: 20px;
+}
+.tv4-live .tv-employer-jobs .tv-row[data-availability="open"] { border-inline-start-color: var(--hairline); }
+.tv4-live .tv-employer-jobs .tv-row:hover { background: var(--bg-subtle); border-color: var(--hairline-strong); }
+
+:root[data-workspace-theme="dark"] .tv4-live .tv-employer-jobs {
+  --jobs-paper: var(--bg-dark);
+  --jobs-surface: var(--panel-dark);
+}
+:root[data-workspace-theme="dark"] .tv4-live .tv-employer-jobs .tv-mast {
+  background: var(--bg-dark);
+  border-bottom-color: var(--border-dark);
+}
+:root[data-workspace-theme="dark"] .tv4-live .tv-employer-jobs .tv-title h1,
+:root[data-workspace-theme="dark"] .tv4-live .tv-employer-jobs .tv-row h3 {
+  color: var(--bg-cream);
+}
+:root[data-workspace-theme="dark"] .tv4-live .tv-employer-jobs .tv-title .tv-primary {
+  background: var(--bg-cream);
+  border-color: var(--bg-cream);
+  color: var(--bg-dark);
+}
+:root[data-workspace-theme="dark"] .tv4-live .tv-employer-jobs .tv-title .tv-primary:hover {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+}
+:root[data-workspace-theme="dark"] .tv4-live .tv-employer-jobs .tv-row {
+  background: var(--panel-dark);
+  border-color: var(--border-dark);
+  box-shadow: none;
+}
+:root[data-workspace-theme="dark"] .tv4-live .tv-employer-jobs .tv-row:hover {
+  background: color-mix(in srgb, var(--panel-dark) 88%, var(--bg-cream));
+  border-color: color-mix(in srgb, var(--bg-cream) 34%, transparent);
+}

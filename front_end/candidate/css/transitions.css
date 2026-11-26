@@ -1,0 +1,94 @@
+:root {
+  --portal-font: var(--font-sans);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-page],
+.tv4-live.tv4-preview {
+  font-family: var(--portal-font);
+}
+
+@keyframes ed-fade-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes ed-fade-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ed-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ed-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ed-hairline-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-group(root) { animation-duration: 200ms; }
+  ::view-transition-old(root) { animation: 200ms ease both ed-fade-exit; }
+  ::view-transition-new(root) { animation: 200ms ease both ed-fade-enter; }
+
+  body[data-page] .reveal-pending:not(:focus-within) {
+    opacity: 0;
+  }
+
+  body[data-page] .reveal-visible {
+    animation: ed-reveal 500ms var(--ease-editorial) var(--reveal-delay, 0ms) both;
+  }
+
+  .ed-hairline-reveal {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .ed-hairline-reveal.is-drawn {
+    animation: ed-hairline-draw 600ms var(--ease-editorial) both;
+  }
+
+  .ed-hero-stagger > * {
+    animation: ed-hero-enter 500ms var(--ease-editorial) both;
+  }
+  .ed-hero-stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .ed-hero-stagger > *:nth-child(2) { animation-delay: 80ms; }
+  .ed-hero-stagger > *:nth-child(3) { animation-delay: 160ms; }
+  .ed-hero-stagger > *:nth-child(4) { animation-delay: 240ms; }
+  .ed-hero-stagger > *:nth-child(5) { animation-delay: 320ms; }
+  .ed-hero-stagger > *:nth-child(6) { animation-delay: 400ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-hairline-reveal {
+    transform: scaleX(1);
+  }
+  .ed-hero-stagger > *,
+  body[data-page] .reveal-pending,
+  body[data-page] .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

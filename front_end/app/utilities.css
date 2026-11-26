@@ -1,0 +1,30 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../src/features/auth";
+@source "../src/features/tv4";
+
+@theme inline {
+  --color-bg-cream: var(--bg-cream);
+  --color-surface-card: var(--surface-card);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-bronze: var(--brand-bronze);
+  --color-bg-dark: var(--bg-dark);
+  --color-panel-dark: var(--panel-dark);
+  --color-border-dark: var(--border-dark);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-bg-light: var(--bg-light);
+  --color-accent-light: var(--accent-light);
+  --color-status-submitted: var(--status-submitted-dot);
+  --color-status-reviewing: var(--status-reviewing-dot);
+  --color-status-interview: var(--status-interview-dot);
+  --color-status-approved: var(--status-approved-dot);
+  --color-status-rejected: var(--status-rejected-dot);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
