@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     UPLOAD_DIR: str = "uploads"
     MAX_CV_SIZE_MB: int = 5
+    DEMO_SEED_ON_EMPTY: bool = False
     model_config = SettingsConfigDict(env_file=BASE_DIR / ".env",
                                       env_file_encoding="utf-8",
                                        extra="ignore")

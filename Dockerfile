@@ -3,6 +3,7 @@ FROM node:22-bookworm-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     NEXT_TELEMETRY_DISABLED=1 \
+    DEMO_SEED_ON_EMPTY=true \
     JOB_PORTAL_API_URL=http://127.0.0.1:8000/api/v1
 
 RUN apt-get update \

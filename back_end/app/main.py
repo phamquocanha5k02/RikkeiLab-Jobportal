@@ -5,7 +5,8 @@ from starlette.concurrency import run_in_threadpool
 from app.core.errors import PROBLEM_RESPONSES, register_error_handlers
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
-from app.db.session import Base, engine, db_init
+from app.db.session import Base, SessionLocal, engine, db_init
+from app.db.demo_seed import seed_demo_if_empty
 from app.models import entities  # register models
 from app.api.v1.jobs import router as jobs_router
 from app.api.v1.auth import router as auth_router
@@ -18,6 +19,9 @@ from app.api.v1.admin_job import router as admin_job_router
 def initialize_local_db():
     db_init()
     Base.metadata.create_all(bind=engine)
+    if settings.DEMO_SEED_ON_EMPTY:
+        with SessionLocal() as db:
+            seed_demo_if_empty(db)
 
 
 @asynccontextmanager

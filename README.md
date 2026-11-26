@@ -68,7 +68,7 @@ python -m scripts.migrate_job_fields
 
 Script này cập nhật các trường tin tuyển dụng mà `create_all()` không tự thêm vào bảng cũ. Xem chi tiết tại [hướng dẫn kiểm thử backend](./back_end/tests/README.md).
 
-Có thể nạp dữ liệu demo bằng `python scripts/seed.py` từ thư mục `back_end`. **Script seed xóa dữ liệu hiện có trước khi nạp lại**, chỉ dùng cho database demo hoặc phát triển.
+Có thể nạp dữ liệu demo bằng `python scripts/seed.py` từ thư mục `back_end`, kể cả khi database đã có dữ liệu. Script không xóa bản ghi cũ và chạy lại sẽ không tạo trùng. Nó thêm 100 công ty, 100 ứng viên, 100 tin tuyển dụng, 100 đơn ứng tuyển, 100 bản ghi kinh nghiệm, 100 bản ghi học vấn và bổ sung tối đa 12 ngành nghề. Tài khoản minh họa: `admin@example.com` / `Admin@123` (nếu chưa tồn tại), `demo-employer1@example.com` / `Employer@123`, `demo-candidate1@example.com` / `Candidate@123`. Chỉ dùng các mật khẩu này trong môi trường demo.
 
 ## Kiểm tra
 
@@ -89,10 +89,10 @@ Repository có `Dockerfile` ở thư mục gốc để chạy Next.js và FastAP
 1. Đăng nhập Render, kết nối GitHub và chọn **New → Web Service**.
 2. Chọn repository `phamquocanha5k02/RikkeiLab-Jobportal`, nhánh `main`.
 3. Đặt tên dịch vụ, ví dụ `rikkeilab-jobportal`. Chọn **Language: Docker**, **Dockerfile Path: `./Dockerfile`**, để trống **Root Directory**, và chọn **Instance Type: Free**. Giữ Docker Command mặc định để chạy lệnh trong Dockerfile.
-4. Trong **Environment**, thêm `JWT_SECRET_KEY` với một chuỗi ngẫu nhiên dài, không dùng giá trị mẫu. Có thể đặt `CORS_ORIGINS=https://rikkeilab-jobportal.onrender.com` theo URL dịch vụ thực tế. Không cần đặt `JOB_PORTAL_API_URL`: Dockerfile đã trỏ đến FastAPI nội bộ.
-5. Bấm **Deploy Web Service**. Khi trạng thái chuyển thành **Live**, mở `https://rikkeilab-jobportal.onrender.com/` và kiểm tra API tại `/api/v1/health` trên cùng tên miền. Nếu triển khai lỗi, xem tab **Logs** của dịch vụ.
+4. Trong **Environment**, thêm `JWT_SECRET_KEY` với một chuỗi ngẫu nhiên dài, không dùng giá trị mẫu. Có thể đặt `CORS_ORIGINS=https://rikkeilab-jobportal.onrender.com` theo URL dịch vụ thực tế. Không cần đặt `JOB_PORTAL_API_URL`: Dockerfile đã trỏ đến FastAPI nội bộ. Dockerfile bật `DEMO_SEED_ON_EMPTY=true`, nên database mới sẽ tự có dữ liệu mẫu khi khởi động.
+5. Bấm **Deploy Web Service**. Khi trạng thái chuyển thành **Live**, mở `https://rikkeilab-jobportal.onrender.com/`, kiểm tra API tại `/api/v1/health` và xem tài liệu API tại `/docs` (hoặc `/redoc`) trên cùng tên miền. Nếu triển khai lỗi, xem tab **Logs** của dịch vụ.
 
-**Giới hạn dữ liệu demo:** dịch vụ Render miễn phí dùng filesystem tạm. SQLite (`job_platform.db`) và CV trong `back_end/uploads/` sẽ mất khi dịch vụ ngủ, khởi động lại hoặc triển khai lại. Muốn dữ liệu tồn tại lâu dài, cần chuyển `DATABASE_URL` sang cơ sở dữ liệu lưu trữ bền vững và thay nơi lưu CV bằng object storage trước khi sử dụng thật. Không chạy `scripts/seed.py` trên dữ liệu cần giữ.
+**Giới hạn dữ liệu demo:** dịch vụ Render miễn phí dùng filesystem tạm. SQLite (`job_platform.db`) và CV trong `back_end/uploads/` sẽ mất khi dịch vụ ngủ, khởi động lại hoặc triển khai lại. Khi database trống được tạo lại, dữ liệu mẫu tự nạp lại; tài khoản hoặc hồ sơ người dùng tạo sau đó không tồn tại lâu dài. Muốn giữ dữ liệu thật, cần dùng cơ sở dữ liệu bền vững, nơi lưu CV ngoài container và tắt `DEMO_SEED_ON_EMPTY`.
 
 Các tài liệu kỹ thuật: [hợp đồng API](./docs/API_CONTRACT.md), [sơ đồ dữ liệu](./docs/ERD.md), [schema SQL](./docs/SCHEMA.sql) và [quy trình nhóm](./docs/TEAM_WORKFLOW.md).
 
