@@ -7,6 +7,10 @@ export function FilterSidebar({ form, chipsContainer, onChipRemove }) {
     if (filters.location) chips.push({ key: 'location', label: `Địa điểm: ${filters.location}` });
     if (filters.categoryId) chips.push({ key: 'categoryId', label: `ID ngành: ${filters.categoryId}` });
     if (filters.minSalary) chips.push({ key: 'minSalary', label: `Lương tối thiểu: ${filters.minSalary}` });
+    for (const mode of filters.workModes || []) {
+      const labels = { onsite: 'Tại văn phòng', remote: 'Từ xa', hybrid: 'Kết hợp' };
+      chips.push({ key: `workMode:${mode}`, label: `Hình thức: ${labels[mode]}` });
+    }
 
     chipsContainer.replaceChildren();
     for (const chip of chips) {

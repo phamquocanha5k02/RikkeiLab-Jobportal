@@ -14,6 +14,7 @@ from app.api.v1.candidate import router as candidate_router
 from app.api.v1.employer import router as employer_router
 from app.api.v1.admin import router as admin_router
 from app.api.v1.admin_job import router as admin_job_router
+from app.api.v1.messages import router as messages_router
 
 
 def initialize_local_db():
@@ -44,3 +45,4 @@ app.include_router(candidate_router, prefix="/api/v1")
 app.include_router(employer_router, prefix="/api/v1")
 app.include_router(admin_router, prefix="/api/v1")
 app.include_router(admin_job_router, prefix="/api/v1")
+app.include_router(messages_router, prefix="/api/v1")

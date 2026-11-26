@@ -25,7 +25,7 @@ export async function uploadCV(file) {
   body.append('file', normalized);
   return api('/candidate/cv', { method: 'POST', body, auth: true });
 }
-export function normalizeJob(j){return {...j,company:j.company_name||'Chưa cập nhật',category:j.category_id==null?'Chưa phân loại':`Ngành #${j.category_id}`,type:'Chưa cập nhật',salaryMin:j.salary_min==null?null:Number(j.salary_min),salary:j.salary_min==null&&j.salary_max==null?'Thỏa thuận':[j.salary_min,j.salary_max].filter(x=>x!=null).map(x=>Number(x).toLocaleString('vi-VN')).join(' – '),time:j.deadline?`Hạn: ${j.deadline}`:'Việc làm'};}
+export function normalizeJob(j){const modes={onsite:'Tại văn phòng',remote:'Từ xa',hybrid:'Kết hợp'};return {...j,company:j.company_name||'Chưa cập nhật',category:j.category_id==null?'Chưa phân loại':`Ngành #${j.category_id}`,type:modes[j.work_mode]||'Chưa cập nhật',salaryMin:j.salary_min==null?null:Number(j.salary_min),salary:j.salary_min==null&&j.salary_max==null?'Thỏa thuận':[j.salary_min,j.salary_max].filter(x=>x!=null).map(x=>Number(x).toLocaleString('vi-VN')).join(' – '),time:j.deadline?`Hạn: ${j.deadline}`:'Việc làm'};}
 function jobQuery(filters) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(filters)) {

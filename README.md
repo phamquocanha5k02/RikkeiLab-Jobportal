@@ -40,9 +40,10 @@ Mở `http://localhost:5173`. Next.js chuyển tiếp `/api/v1/*` đến backend
 | Danh sách việc làm | `/candidate/pages/jobs.html` | Tìm kiếm và bộ lọc theo khả năng của API |
 | Đăng nhập | `/candidate/pages/login.html` | Chuyển đến khu vực phù hợp với vai trò tài khoản |
 | Đăng ký ứng viên | `/candidate/pages/register.html` | Tạo tài khoản ứng viên |
+| Đăng ký nhà tuyển dụng | `/candidate/pages/register.html?role=employer` | Tạo tài khoản doanh nghiệp; nhập tên công ty, email và mật khẩu |
 | Hồ sơ ứng viên | `/candidate/pages/profile.html` | Cập nhật hồ sơ, kinh nghiệm và học vấn |
-| Nhà tuyển dụng | `/employer/jobs` | Quản lý tin tuyển dụng và đơn ứng tuyển |
-| Quản trị | `/admin/jobs` | Duyệt tin và các chức năng quản trị hiện có |
+| Nhà tuyển dụng | `/employer/jobs` | Quản lý tin, đơn ứng tuyển, lời nhắn và hồ sơ công ty |
+| Quản trị | `/admin/jobs` | Duyệt tin, quản lý tài khoản và đọc lời nhắn liên hệ |
 
 Các trang ứng viên dùng HTML/CSS/JavaScript trong `front_end/candidate`. Trang đăng nhập, đăng ký và dashboard dùng React trong `front_end/src/features`. Tất cả được phục vụ từ cùng ứng dụng Next.js. Giao diện dùng design tokens trong `front_end/candidate/css/palette.css`; chuyển động nền tắt theo `prefers-reduced-motion`.
 
@@ -98,4 +99,4 @@ Các tài liệu kỹ thuật: [hợp đồng API](./docs/API_CONTRACT.md), [sơ
 
 ## Lưu ý hiện trạng
 
-Một số màn hình phụ thuộc endpoint backend chưa triển khai đầy đủ; giao diện hiển thị thông báo chờ API ở các vị trí đó. Bộ lọc danh sách việc làm chỉ gửi những điều kiện mà API hiện hỗ trợ. Dữ liệu thống kê hoặc nội dung demo trên giao diện cần được thay bằng dữ liệu sản phẩm trước khi triển khai công khai.
+Form liên hệ và lời nhắn ở chi tiết việc làm lưu dữ liệu qua API; admin đọc lời nhắn liên hệ ở `/admin/messages`, nhà tuyển dụng đọc lời nhắn theo từng tin trong khu vực ứng viên. Bộ lọc hình thức làm việc dùng dữ liệu API; bộ lọc loại hình công việc và kinh nghiệm vẫn bị vô hiệu hóa vì mô hình tin tuyển dụng chưa có hai trường này. Nội dung doanh nghiệp nổi bật, chỉ số trang chủ và bản tin vẫn là nội dung minh họa. Dữ liệu demo cần được thay bằng dữ liệu sản phẩm trước khi triển khai công khai.

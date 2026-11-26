@@ -10,7 +10,7 @@ export function CtaBanner() {
           <p>Khám phá cơ hội nghề nghiệp minh bạch từ các doanh nghiệp uy tín hoặc đăng tin tuyển dụng để tiếp cận nhân sự phù hợp.</p>
           <div class="ed-cta-actions">
             <a class="btn ed-cta-btn-light" href="/candidate/pages/jobs.html">Tìm việc làm <span aria-hidden="true">→</span></a>
-            <a class="btn ed-cta-btn-outline" href="/employer/jobs/new">Đăng tin tuyển dụng</a>
+            <a class="btn ed-cta-btn-outline" href="/candidate/pages/register.html?role=employer">Đăng tin tuyển dụng</a>
           </div>
         </div>
         <ul class="ed-cta-benefits">

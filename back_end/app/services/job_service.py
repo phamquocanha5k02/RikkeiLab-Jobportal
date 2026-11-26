@@ -6,7 +6,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.models.entities import Application, Job, JobCategory
+from app.models.entities import Application, EmployerProfile, Job, JobCategory
 from app.schemas.job import JobCreate
 from app.services.ownership import get_employer_profile, get_owned_job
 
@@ -31,7 +31,12 @@ def list_public_jobs(
     stmt = select(Job).where(Job.approval_status == "approved", Job.job_status == "open")
     if q:
         like = f"%{q}%"
-        stmt = stmt.where(or_(Job.title.ilike(like), Job.description.ilike(like), Job.location.ilike(like)))
+        stmt = stmt.where(or_(
+            Job.title.ilike(like),
+            Job.description.ilike(like),
+            Job.location.ilike(like),
+            Job.employer.has(EmployerProfile.company_name.ilike(like)),
+        ))
     if location:
         stmt = stmt.where(Job.location.ilike(f"%{location}%"))
     if category_id is not None:

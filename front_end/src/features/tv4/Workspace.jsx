@@ -256,7 +256,7 @@ function ApplicantList({ api, id }) {
   const path = '/employer/jobs/' + id + '/applications'
   const list = useList(api, path)
   const action = useAction()
-  return <Screen title={'Ứng viên đã nộp · Tin ' + id} action={<ActionLink to="/employer/jobs">Về danh sách tin</ActionLink>}>
+  return <Screen title={'Ứng viên đã nộp · Tin ' + id} action={<div className="tv-actions"><ActionLink to={'/employer/jobs/' + id + '/messages'}>Lời nhắn</ActionLink><ActionLink to="/employer/jobs">Về danh sách tin</ActionLink></div>}>
     <Feedback action={action} />
     <ListFeedback list={list} />
     {list.result?.items?.length === 0 && <p className="tv-empty">Tin này chưa có đơn ứng tuyển.</p>}
@@ -275,7 +275,7 @@ function ApplicantList({ api, id }) {
           {applicationStatuses.map(status => <option key={status} disabled={status === 'submitted'} value={status}>{statusLabel(status)}</option>)}
         </select>
       </label>
-      <button type="button" disabled={action.pending} onClick={() => action.run(async () => {
+      <button type="button" disabled={action.pending || !item.cv_url} title={item.cv_url ? 'Tải CV' : 'Ứng viên chưa đính kèm CV'} onClick={() => action.run(async () => {
         const file = await api(path + '/' + item.id + '/cv', { file: true })
         const url = URL.createObjectURL(file)
         const link = document.createElement('a')
@@ -287,17 +287,36 @@ function ApplicantList({ api, id }) {
         link.click()
         setTimeout(() => URL.revokeObjectURL(url), 30000)
         return 'Đang tải CV xuống.'
-      })}>Tải CV</button>
+      })}>{item.cv_url ? 'Tải CV' : 'Chưa có CV'}</button>
     </RevealRow>)}</ul>
   </Screen>
 }
 
 function Moderation({ api }) {
   const action = useAction()
+  const [page, setPage] = useState(0)
+  const list = useList(api, '/admin/jobs?limit=' + pageSize + '&offset=' + page * pageSize)
   const [selected, setSelected] = useState(null)
   const [decision, setDecision] = useState('approve')
   return <Screen title="Duyệt tin tuyển dụng">
-    <p>Danh sách chờ duyệt đang đợi API từ máy chủ. Chỉ nhập mã tin sau khi nhóm đã xem nội dung tin.</p>
+    <p>Danh sách tin đang chờ duyệt. Đọc nội dung trước khi quyết định.</p>
+    <ListFeedback list={list} />
+    {list.result?.items?.length === 0 && <p className="tv-empty">Không có tin chờ duyệt trên trang này.</p>}
+    <ul className="tv-list">{list.result?.items?.map((job, index) => <RevealRow className="tv-row" key={job.id} index={index}>
+      <div><h3>{job.title}</h3><p>{job.company_name || 'Doanh nghiệp'} · {job.location} · Mã tin {job.id}</p>
+        <p className="tv-message">{job.description}</p></div>
+      <Badge>{titleCase(job.approval_status)}</Badge>
+      <div className="tv-actions">
+        <button type="button" disabled={action.pending} onClick={() => setSelected({ id: job.id, decision: 'approve', title: job.title })}>Duyệt</button>
+        <button type="button" disabled={action.pending} onClick={() => {
+          document.getElementById('moderation-id').value = job.id
+          setDecision('reject')
+          document.getElementById('moderation-form').scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }}>Từ chối…</button>
+      </div>
+    </RevealRow>)}</ul>
+    {list.result?.items?.length === pageSize && <button type="button" onClick={() => setPage(value => value + 1)}>Trang tiếp →</button>}
+    {page > 0 && <button type="button" onClick={() => setPage(value => value - 1)}>← Trang trước</button>}
     <form className="tv-form" onSubmit={event => {
       event.preventDefault()
       const fields = new FormData(event.currentTarget)
@@ -307,9 +326,9 @@ function Moderation({ api }) {
         return
       }
       setSelected({ id: fields.get('id'), decision, reason })
-    }}>
+    }} id="moderation-form">
       <fieldset className="tv-grid" disabled={action.pending}>
-        <label className="tv-field">Mã tin <input name="id" type="text" inputMode="numeric" pattern="[1-9][0-9]*" required /></label>
+        <label className="tv-field">Mã tin <input id="moderation-id" name="id" type="text" inputMode="numeric" pattern="[1-9][0-9]*" required /></label>
         <label className="tv-field">Quyết định <select value={decision} onChange={event => setDecision(event.target.value)}>
           <option value="approve">Duyệt</option><option value="reject">Từ chối</option>
         </select></label>
@@ -325,10 +344,90 @@ function Moderation({ api }) {
         setSelected(null)
         action.run(async () => {
           const job = await api('/admin/jobs/' + id + '/' + decision, { method: 'PATCH', data: decision === 'reject' ? { reason } : undefined })
+          list.reload()
           return job.title + ' · ' + titleCase(job.approval_status) + ' · ' + titleCase(job.job_status)
         })
       }} />}
   </Screen>
+}
+
+function CompanyProfile({ api }) {
+  const list = useList(api, '/employer/company')
+  const action = useAction()
+  const company = list.result?.items
+  return <Screen title="Hồ sơ công ty">
+    <ListFeedback list={list} />
+    {company && <form key={company.id} className="tv-form" onSubmit={event => {
+      event.preventDefault()
+      const values = new FormData(event.currentTarget)
+      action.run(async () => {
+        const saved = await api('/employer/company', { method: 'PATCH', data: {
+          company_name: String(values.get('company_name')).trim(),
+          company_website: String(values.get('company_website')).trim() || null,
+          description: String(values.get('description')).trim() || null,
+        } })
+        list.reload()
+        return 'Đã lưu hồ sơ công ty.'
+      })
+    }}>
+      <fieldset className="tv-grid" disabled={action.pending}>
+        <label className="tv-field tv-wide">Tên công ty <input name="company_name" required maxLength={200} defaultValue={company.company_name} /></label>
+        <label className="tv-field tv-wide">Website <input name="company_website" type="url" maxLength={255} placeholder="https://" defaultValue={company.company_website || ''} /></label>
+        <label className="tv-field tv-wide">Giới thiệu <textarea name="description" rows={5} maxLength={5000} defaultValue={company.description || ''} /></label>
+      </fieldset>
+      <Feedback action={action} />
+      <button className="tv-primary" disabled={action.pending}>Lưu hồ sơ</button>
+    </form>}
+  </Screen>
+}
+
+function AdminUsers({ api, currentUserId }) {
+  const [page, setPage] = useState(0)
+  const list = useList(api, '/admin/users?limit=' + pageSize + '&offset=' + page * pageSize)
+  const action = useAction()
+  const [selected, setSelected] = useState(null)
+  return <Screen title="Quản lý tài khoản">
+    <Feedback action={action} />
+    <ListFeedback list={list} />
+    {list.result?.items?.length === 0 && <p className="tv-empty">Không có tài khoản trên trang này.</p>}
+    <ul className="tv-list">{list.result?.items?.map((user, index) => <RevealRow className="tv-row" key={user.id} index={index}>
+      <div><h3>{user.email}</h3><p>Mã {user.id} · {{ candidate: 'Ứng viên', employer: 'Nhà tuyển dụng', admin: 'Quản trị' }[user.role] || user.role}</p></div>
+      <Badge>{user.is_active ? 'Đang hoạt động' : 'Đã khóa'}</Badge>
+      <button type="button" disabled={action.pending || user.id === currentUserId} onClick={() => setSelected(user)}>{user.is_active ? 'Khóa tài khoản' : 'Mở khóa'}</button>
+    </RevealRow>)}</ul>
+    {page > 0 && <button type="button" onClick={() => setPage(value => value - 1)}>← Trang trước</button>}
+    {list.result?.items?.length === pageSize && <button type="button" onClick={() => setPage(value => value + 1)}>Trang tiếp →</button>}
+    {selected && <Confirm title={(selected.is_active ? 'Khóa' : 'Mở khóa') + ' tài khoản ' + selected.email + '?'}
+      description={selected.is_active ? 'Người dùng sẽ không thể đăng nhập cho đến khi được mở khóa.' : 'Người dùng có thể đăng nhập lại.'}
+      label={selected.is_active ? 'Khóa tài khoản' : 'Mở khóa'} onCancel={() => setSelected(null)} onConfirm={() => {
+        const user = selected
+        setSelected(null)
+        action.run(async () => {
+          await api('/admin/users/' + user.id, { method: 'PATCH', data: { is_active: !user.is_active } })
+          list.reload()
+          return 'Đã cập nhật tài khoản.'
+        })
+      }} />}
+  </Screen>
+}
+
+function MessageList({ api, path, title }) {
+  const list = useList(api, path)
+  return <Screen title={title}>
+    <ListFeedback list={list} />
+    {list.result?.items?.length === 0 && <p className="tv-empty">Chưa có lời nhắn.</p>}
+    <ul className="tv-list">{list.result?.items?.map((message, index) => <RevealRow className="tv-row" key={message.id} index={index}>
+      <div><h3>{message.sender_name}</h3><p>{message.sender_email}{message.sender_phone ? ' · ' + message.sender_phone : ''}</p>
+        <p className="tv-message">{message.content}</p></div>
+      <span>{new Date(message.created_at).toLocaleDateString('vi-VN')}</span>
+    </RevealRow>)}</ul>
+  </Screen>
+}
+
+function EmployerMessages({ api }) {
+  const { id } = useParams()
+  if (!/^[1-9][0-9]*$/.test(id)) return <Unavailable title="Lời nhắn">Mã tin không hợp lệ.</Unavailable>
+  return <MessageList api={api} path={'/employer/jobs/' + id + '/messages'} title={'Lời nhắn · Tin ' + id} />
 }
 
 function Unavailable({ title, children }) {
@@ -395,7 +494,7 @@ export default function Workspace({ role }) {
 
   const sections = role === 'employer'
     ? [{ path: '/employer/jobs', label: 'Việc làm của tôi' }, { path: '/employer/company', label: 'Hồ sơ công ty' }]
-    : [{ path: '/admin/jobs', label: 'Duyệt tin tuyển dụng' }, { path: '/admin/users', label: 'Quản lý tài khoản' }]
+    : [{ path: '/admin/jobs', label: 'Duyệt tin tuyển dụng' }, { path: '/admin/users', label: 'Quản lý tài khoản' }, { path: '/admin/messages', label: 'Lời nhắn' }]
   const menu = <>
     <div className="workspace-nav-links">
       {sections.map(item => <NavLink key={item.path} to={item.path}>{item.label}</NavLink>)}
@@ -453,11 +552,13 @@ export default function Workspace({ role }) {
             <Route path="jobs/new" element={<Screen title="Đăng tin tuyển dụng" action={<ActionLink to="/employer/jobs">Về danh sách tin</ActionLink>}><JobFields api={api} /></Screen>} />
             <Route path="jobs/:id/edit" element={<EditJob api={api} />} />
             <Route path="jobs/:id/applications" element={<Applicants api={api} />} />
+            <Route path="jobs/:id/messages" element={<EmployerMessages api={api} />} />
             <Route path="applications" element={<Navigate to="/employer/jobs" replace />} />
-            <Route path="company" element={<Unavailable title="Hồ sơ công ty">Chức năng chỉnh sửa hồ sơ công ty đang chờ API từ máy chủ.</Unavailable>} />
+            <Route path="company" element={<CompanyProfile api={api} />} />
           </> : <>
             <Route path="jobs" element={<Moderation api={api} />} />
-            <Route path="users" element={<Unavailable title="Quản lý tài khoản">Danh sách tài khoản và chức năng khóa hoặc mở khóa đang chờ API từ máy chủ.</Unavailable>} />
+            <Route path="users" element={<AdminUsers api={api} currentUserId={session.user.id} />} />
+            <Route path="messages" element={<MessageList api={api} path="/admin/messages?limit=100" title="Lời nhắn liên hệ" />} />
           </>}
           <Route path="*" element={<Unavailable title="Không tìm thấy trang">Hãy chọn một mục trong thanh điều hướng.</Unavailable>} />
         </Routes>

@@ -269,7 +269,8 @@
   position: relative;
 }
 
-.auth-glass-input input {
+.auth-glass-input input,
+.auth-glass-field > select {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
@@ -290,7 +291,8 @@
   color: var(--ink-muted);
 }
 
-.auth-glass-input input:focus {
+.auth-glass-input input:focus,
+.auth-glass-field > select:focus {
   outline: 0;
   border-color: var(--brand-navy);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-navy) 14%, transparent);

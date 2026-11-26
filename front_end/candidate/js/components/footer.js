@@ -21,6 +21,7 @@ export function Footer(base = '/candidate/') {
       <div><h3>Tài khoản</h3><ul>
         <li><a href="${base}pages/login.html">Đăng nhập</a></li>
         <li><a href="${base}pages/register.html">Đăng ký ứng viên</a></li>
+        <li><a href="${base}pages/register.html?role=employer">Đăng ký nhà tuyển dụng</a></li>
         <li><a href="${base}pages/profile.html">Hồ sơ ứng viên</a></li>
         <li><a href="${base}pages/applications.html">Lịch sử ứng tuyển</a></li>
       </ul></div>

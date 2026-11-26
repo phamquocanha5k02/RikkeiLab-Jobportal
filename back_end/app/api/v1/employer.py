@@ -7,11 +7,36 @@ from app.db.session import get_db
 from app.models.entities import User
 from app.schemas.application import ApplicationStatusUpdate, EmployerApplicationOut
 from app.schemas.job import JobCreate, JobResponse
+from app.schemas.profile import EmployerProfileOut, EmployerProfileUpdate
 from app.services import application_service, job_service
 from app.services.cv_service import CV_DOWNLOAD_RESPONSES
 from app.services.ownership import get_employer_profile, get_owned_job
 
 router = APIRouter(prefix="/employer", tags=["Employer"])
+
+
+@router.get("/company", response_model=EmployerProfileOut, summary="Hồ sơ công ty của tôi")
+def get_my_company(current_user: User = Depends(require_employer), db: Session = Depends(get_db)):
+    return get_employer_profile(db, current_user.id)
+
+
+@router.patch("/company", response_model=EmployerProfileOut, summary="Cập nhật hồ sơ công ty")
+def update_my_company(
+    payload: EmployerProfileUpdate,
+    current_user: User = Depends(require_employer),
+    db: Session = Depends(get_db),
+):
+    profile = get_employer_profile(db, current_user.id)
+    company_name = payload.company_name.strip()
+    if not company_name:
+        from fastapi import HTTPException
+        raise HTTPException(422, "Tên công ty không được để trống")
+    profile.company_name = company_name
+    profile.company_website = payload.company_website.strip() if payload.company_website else None
+    profile.description = payload.description.strip() if payload.description else None
+    db.commit()
+    db.refresh(profile)
+    return profile
 
 
 @router.get("/dashboard")

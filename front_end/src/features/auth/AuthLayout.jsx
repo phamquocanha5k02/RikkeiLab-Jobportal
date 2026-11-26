@@ -62,7 +62,12 @@ export default function AuthLayout({ register = false }) {
   const [feedback, setFeedback] = useState(null)
   const [errors, setErrors] = useState({})
   const [attempt, setAttempt] = useState(0)
+  const [registerRole, setRegisterRole] = useState('candidate')
   const prefix = register ? 'register' : 'login'
+
+  useEffect(() => {
+    if (register && new URLSearchParams(location.search).get('role') === 'employer') setRegisterRole('employer')
+  }, [register])
 
   useEffect(() => {
     if (register) return
@@ -105,9 +110,9 @@ export default function AuthLayout({ register = false }) {
     if (!password || (register && (password.length < 8 || password.length > 128))) {
       found[`${prefix}-password`] = register ? 'Mật khẩu cần từ 8 đến 128 ký tự.' : 'Vui lòng nhập mật khẩu.'
     }
-    const name = register ? data.get('register-name').trim() : ''
+    const name = register ? String(data.get('register-name') || '').trim() : ''
     if (register) {
-      if (!name) found['register-name'] = 'Vui lòng nhập họ tên.'
+      if (!name) found['register-name'] = registerRole === 'employer' ? 'Vui lòng nhập tên công ty.' : 'Vui lòng nhập họ tên.'
       if (!data.get('register-confirm') || data.get('register-confirm') !== password) found['register-confirm'] = 'Mật khẩu nhập lại chưa trùng khớp.'
       if (!data.has('register-agree')) found['register-agree'] = 'Vui lòng xác nhận trước khi đăng ký.'
     }
@@ -128,7 +133,9 @@ export default function AuthLayout({ register = false }) {
       }
       await request('/auth/register', {
         method: 'POST', signal: AbortSignal.timeout(15000),
-        data: { email, password, role: 'candidate', full_name: name },
+        data: registerRole === 'employer'
+          ? { email, password, role: 'employer', company_name: name }
+          : { email, password, role: 'candidate', full_name: name },
       })
       form.reset()
       setFeedback({ text: 'Đăng ký thành công. Hãy đăng nhập.' })
@@ -148,15 +155,22 @@ export default function AuthLayout({ register = false }) {
       <div className="auth-glass-form-region">
         <GlassCard>
           <div className="auth-glass-card-heading">
-            <p className="portal-eyebrow">{register ? 'Tài khoản ứng viên' : 'Xác thực tài khoản'}</p>
+            <p className="portal-eyebrow">{register ? (registerRole === 'employer' ? 'Tài khoản nhà tuyển dụng' : 'Tài khoản ứng viên') : 'Xác thực tài khoản'}</p>
           </div>
           <h1 id="auth-title">{register ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
-          <p className="auth-glass-intro">{register ? 'Tạo hồ sơ ứng viên để tìm việc và theo dõi đơn ứng tuyển.' : 'Dùng email và mật khẩu. Job Portal sẽ mở khu vực theo vai trò của bạn.'}</p>
+          <p className="auth-glass-intro">{register ? (registerRole === 'employer' ? 'Tạo tài khoản doanh nghiệp để đăng tin và quản lý ứng viên.' : 'Tạo hồ sơ ứng viên để tìm việc và theo dõi đơn ứng tuyển.') : 'Dùng email và mật khẩu. Job Portal sẽ mở khu vực theo vai trò của bạn.'}</p>
           {signedOut && <p id="signed-out" className="auth-glass-feedback" role="status">Bạn đã đăng xuất khỏi Job Portal.</p>}
           <form id={`${prefix}-form`} noValidate aria-busy={Boolean(busy)}
             onInput={onInput} onChange={onInput} onSubmit={submit}
             className={attempt % 2 ? 'auth-shake-odd' : 'auth-shake-even'}>
-            {register && <TextField id="register-name" label="Họ và tên" autoComplete="name" maxLength={150} error={errors['register-name']} />}
+            {register && <div className="auth-glass-field">
+              <label htmlFor="register-role">Bạn đăng ký với vai trò</label>
+              <select id="register-role" name="register-role" value={registerRole} onChange={event => { setRegisterRole(event.target.value); setErrors({}) }}>
+                <option value="candidate">Ứng viên</option>
+                <option value="employer">Nhà tuyển dụng</option>
+              </select>
+            </div>}
+            {register && <TextField id="register-name" label={registerRole === 'employer' ? 'Tên công ty' : 'Họ và tên'} autoComplete={registerRole === 'employer' ? 'organization' : 'name'} maxLength={registerRole === 'employer' ? 200 : 150} error={errors['register-name']} />}
             <TextField id={`${prefix}-email`} label="Email" type="email" autoComplete="username"
               maxLength={100} placeholder="tenban@example.com" error={errors[`${prefix}-email`]} />
             <div className={register ? 'auth-glass-password-pair' : undefined}>
@@ -176,7 +190,7 @@ export default function AuthLayout({ register = false }) {
             <div id="auth-status" className={feedback ? 'auth-glass-feedback' : undefined} role="status" data-error={feedback?.error ? 'true' : undefined}>{feedback?.text}</div>
           </form>
           <p className="auth-glass-switch">{register ? 'Đã có tài khoản? ' : 'Chưa có tài khoản? '}
-            <a href={register ? loginPage : '/candidate/pages/register.html'}>{register ? 'Đăng nhập' : 'Đăng ký ứng viên'}</a>
+            <a href={register ? loginPage : '/candidate/pages/register.html'}>{register ? 'Đăng nhập' : 'Đăng ký tài khoản'}</a>
           </p>
         </GlassCard>
       </div>

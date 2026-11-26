@@ -3,7 +3,7 @@ import {jobCard} from './components/job-card.js';
 import {SectionHeader} from './components/section-header.js';
 import {CompanyCard} from './components/company-card.js';
 import {FilterSidebar} from './components/filter-sidebar.js';
-import {jobs,jobById,recentJobs} from './api.js';
+import {api,jobs,jobById,recentJobs} from './api.js';
 
 renderLayout();
 document.querySelectorAll('[data-section-header]').forEach(el => {
@@ -44,8 +44,8 @@ if (list) {
   const PAGE_SIZE = 12;
   const locText=document.createElement('input');locText.setAttribute('aria-label','Địa điểm');locText.id='location';locText.type='search';locText.placeholder='Nhập địa điểm';locationInput.replaceWith(locText);locText.value=params.get('location')||'';
   const category=document.createElement('input');category.type='number';category.min='1';category.placeholder='ID ngành (nếu biết)';category.id='category-id';category.setAttribute('aria-label','ID ngành nghề');category.value=params.get('category_id')||'';form.querySelector('.filter-group').replaceChildren(Object.assign(document.createElement('h3'),{textContent:'Ngành nghề (ID)'}),category);
-  for(const name of ['jobType','experience','workMode'])for(const input of form.querySelectorAll(`[name="${name}"]`)){input.disabled=true;input.title='Backend chưa hỗ trợ trường này';}
-  const notice=document.createElement('p');notice.style.cssText='font-size:12px;color:var(--ink-secondary);line-height:1.5';notice.textContent='API hiện hỗ trợ lọc theo từ khóa, địa điểm, ID ngành và mức lương tối thiểu.';form.prepend(notice);
+  for(const name of ['jobType','experience'])for(const input of form.querySelectorAll(`[name="${name}"]`)){input.disabled=true;input.title='Backend chưa hỗ trợ trường này';}
+  const notice=document.createElement('p');notice.style.cssText='font-size:12px;color:var(--ink-secondary);line-height:1.5';notice.textContent='API hỗ trợ lọc theo từ khóa, địa điểm, ID ngành, hình thức làm việc và mức lương tối thiểu.';form.prepend(notice);
   let loadedJobs = [];
   let loadError = '';
   let requestSeq = 0;
@@ -63,6 +63,7 @@ if (list) {
       if (key === 'location') locText.value = '';
       if (key === 'categoryId') category.value = '';
       if (key === 'minSalary') salaryInput.value = '';
+      if (key.startsWith('workMode:')) form.querySelector(`[name="workMode"][value="${key.slice(9)}"]`).checked = false;
       appliedFilters = readFilters();
       currentPage = 1;
       load();
@@ -77,12 +78,15 @@ if (list) {
       keyword: keyword.value.trim(),
       location: locText.value.trim(),
       categoryId: category.value,
-      minSalary: salaryInput.value ? Number(salaryInput.value) : 0
+      minSalary: salaryInput.value ? Number(salaryInput.value) : 0,
+      workModes: [...form.querySelectorAll('[name="workMode"]:checked')].map(input => input.value)
     };
   }
-  function filterJobs({ minSalary }) {
-    if (!minSalary) return loadedJobs;
-    return loadedJobs.filter(job => job.salaryMin !== null && job.salaryMin >= minSalary);
+  function filterJobs({ minSalary, workModes }) {
+    return loadedJobs.filter(job =>
+      (!minSalary || (job.salaryMin !== null && job.salaryMin >= minSalary)) &&
+      (!workModes.length || workModes.includes(job.work_mode))
+    );
   }
 
   async function load() {
@@ -270,8 +274,28 @@ async function renderJobDetail() {
 if (detail) renderJobDetail();
 
 for (const form of document.querySelectorAll('.demo-form')) {
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    form.querySelector('.form-status').textContent = 'Giao diện mẫu: chưa kết nối API, chưa gửi dữ liệu.';
+    const fields = form.querySelectorAll('input, textarea');
+    const status = form.querySelector('.form-status');
+    const button = form.querySelector('button[type="submit"]');
+    const onJobPage = Boolean(document.querySelector('#detail-job'));
+    const values = onJobPage ? {
+      sender_name: fields[0].value.trim(), sender_email: fields[1].value.trim(),
+      sender_phone: fields[2].value.trim() || null, content: fields[3].value.trim(),
+      job_id: Number(new URLSearchParams(location.search).get('id')),
+    } : {
+      sender_name: `${fields[0].value.trim()} ${fields[1].value.trim()}`.trim(),
+      sender_email: fields[2].value.trim(), content: fields[3].value.trim(),
+    };
+    if (values.content.length < 10) { status.textContent = 'Nội dung cần ít nhất 10 ký tự.'; return; }
+    button.disabled = true;
+    status.textContent = 'Đang gửi lời nhắn…';
+    try {
+      await api('/messages', { method: 'POST', body: values });
+      status.textContent = 'Đã gửi lời nhắn thành công.';
+      form.reset();
+    } catch (error) { status.textContent = error.message; }
+    finally { button.disabled = false; }
   });
 }
